@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Haritalı Kronoloji Projesi</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="autoplay-button" onclick="toggleAutoplay()">
+    <span class="play-icon">▶</span>
+    <span class="play-text">Zaman Akışını Başlat</span>
+</div>
+    <div id="quiz-button" onclick="startQuiz()">
+    <span class="quiz-icon">🏆</span>
+    <span class="quiz-text">Kendini Test Et</span>
+</div>
+
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content" id="quiz-container">
+            <span class="close" onclick="closeQuiz()">&times;</span>
+            <div id="question-header">
+                <h3 id="quiz-title">Milli Mücadele Yarışması</h3>
+                <p id="progress">Soru: 1 / 10</p>
+            </div>
+            <hr>
+            <p id="question-text" style="font-size: 1.2rem; margin: 20px 0; font-weight: bold;"></p>
+            <div id="answer-buttons" class="btn-grid">
+                </div>
+        </div>
+    </div>
+
+    <div id="container">
+        <div id="map-container">
+            <div id="mapid"></div> 
+        </div>
+
+        <div id="timeline-list-container">
+            <div class="header-section">
+                <h1>Kurtuluş Savaşı ve Cumhuriyet Kronolojisi</h1>
+                <p>Muhammed Hamidullah Anadolu İmamhatip Lisesi</p>
+                <div class="search-box-container">
+                    <input type="text" id="timeline-search" placeholder="Olay, şehir veya yıl ara...">
+                </div>
+            </div>
+
+            <div id="timeline-events"
+            
+        
+        class="timeline-item" data-lat="41.02" data-lng="28.93">
+    <span class="timeline-date">11 Ocak 1905</span>
+    <h2 class="timeline-title">Kurmay Yüzbaşı Mustafa Kemal</h2>
+    <p class="timeline-description">Harp Akademisi'nden mezun oldu ve ilk görev yeri olan Şam'a atandı.</p>
+</div>
+    <div class="timeline-item" data-lat="32.87" data-lng="13.18" data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Mustafa_Kemal_Pasha_Derne_1912.jpg/300px-Mustafa_Kemal_Pasha_Derne_1912.jpg">
+        <span class="timeline-date">22 Aralık 1911</span>
+        <h2 class="timeline-title">Tobruk Zaferi</h2>
+        <p class="timeline-description">Mustafa Kemal, Trablusgarp'ta İtalyanlara karşı yerli halkı örgütleyerek ilk askeri başarısını kazandı.</p>
+    </div>
+ <div class="timeline-item" data-lat="40.85" data-lng="26.38">
+        <span class="timeline-date">25 Kasım 1912</span>
+        <h2 class="timeline-title">Bolayır Kolordusu Kurmay Başkanlığı</h2>
+        <p class="timeline-description">Mustafa Kemal, Balkan Savaşları sırasında Gelibolu'nun savunulmasında görev aldı; bu bölgeyi tanıması Çanakkale'de çok işine yarayacaktır.</p>
+    </div>
+    
+    <div class="timeline-item" data-lat="42.70" data-lng="23.32" data-img="https://iaahbr.tmgrup.com.tr/906041/0/0/0/0/0/0?u=https://iahbr.tmgrup.com.tr/album/2018/10/26/mustafa-kemalin-sofyadaki-kiyafet-balosu-fotografi-renklendirildi-1540552766861.jpg&mw=752">
+        <span class="timeline-date">27 Ekim 1913</span>
+        <h2 class="timeline-title">Sofya Ateşemiliterliği</h2>
+        <p class="timeline-description">Yeniçeri kıyafetiyle baloya katıldığı, diplomasinin kalbinde yer aldığı dönem.</p>
+    </div>
+      <div class="timeline-item" data-category="askeri" data-lat="40.24" data-lng="26.27">
+    <span class="timeline-date">18 Mart 1915</span>
+    <h2 class="timeline-title">Çanakkale Deniz Zaferi</h2>
+    <p class="timeline-description">İtilaf devletleri donanmasına karşı kazanılan büyük zafer.</p>
+</div>
+<div class="timeline-item" data-lat="37.91" data-lng="40.23">
+    <span class="timeline-date">29 Haziran 1925</span>
+    <h2 class="timeline-title">Şeyh Said'in İdamı</h2>
+    <p class="timeline-description">Şeyh Said isyanı sonrası kurulan Şark İstiklal Mahkemesi'nde yargılanan Şeyh Said ve 47 arkadaşı Diyarbakır'da idam edildi.</p>
+</div>
+<div class="timeline-item" data-category="siyasi" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">29 Ekim 1923</span>
+    <h2 class="timeline-title">Cumhuriyet'in İlanı</h2>
+    <p class="timeline-description">Türkiye Devleti'nin yönetim şekli Cumhuriyet olarak belirlendi.</p>
+</div>
+<div class="timeline-item" data-lat="39.93" data-lng="32.85">
+    <span class="timeline-date">05 Şubat 1937</span>
+    <h2 class="timeline-title">Laikliğin Anayasaya Girmesi</h2>
+    <p class="timeline-description">Anayasa'da yapılan değişiklikle, "Türkiye Devleti Cumhuriyetçi, Milliyetçi, Halkçı, Devletçi, Laik ve İnkılapçıdır" hükmü getirilerek laiklik anayasal güvenceye alındı.</p>
+</div>
+<div class="timeline-item" data-category="ekonomi" data-lat="41.36" data-lng="27.15">
+    <span class="timeline-date">26 Kasım 1926</span>
+    <h2 class="timeline-title">Alpullu Şeker Fabrikası</h2>
+    <p class="timeline-description">Türkiye'nin ilk şeker fabrikası işletmeye açıldı.</p>
+</div> 
+    
+<div class="timeline-item" data-lat="40.24" data-lng="26.27" data-img="https://upload.wikimedia.org/wikipedia/commons/4/4c/Mustafa_Kemal_Atat%C3%BCrk_at_Gallipoli.png">
+    <span class="timeline-date">10 Ağustos 1915</span>
+    <h2 class="timeline-title">Conkbayırı Taarruzu</h2>
+    <p class="timeline-description">Göğsüne çarpan şarapnel parçasının saatine gelmesiyle hayatta kalan Mustafa Kemal, düşmanı geri püskürttü.</p>
+</div><div class="timeline-item" data-lat="36.20" data-lng="37.13" data-img="https://isteataturk.com/gorseller/1531143878_isteataturk.jpg">
+    <span class="timeline-date">5 Temmuz 1917</span>
+    <h2 class="timeline-title">7. Ordu Komutanlığı</h2>
+    <p class="timeline-description">Mustafa Kemal, Suriye cephesinde Yıldırım Orduları bünyesinde 7. Ordu'nun başına geçti.</p>
+</div>
+    
+
+    <div class="timeline-item" data-lat="39.89" data-lng="25.23">
+        <span class="timeline-date">30 Ekim 1918</span>
+        <h2 class="timeline-title"> Mondros Mütarekesi</h2>
+        <p class="timeline-description">Limni Adası'ndaki Mondros limanında imzalandı.</p>
+    </div>
+    <div class="timeline-item" data-lat="39.90" data-lng="41.27">
+        <span class="timeline-date">8 Temmuz 1919</span>
+        <h2 class="timeline-title">Askerlikten İstifa (Sine-i Millet)</h2>
+        <p class="timeline-description">Erzurum Kongresi öncesi "çok sevdiği" askerlik mesleğinden istifa ederek sivil bir direnişçi oldu.</p>
+    </div>
+                <div class="timeline-item" data-lat="36.34" data-lng="43.13">
+                    <span class="timeline-date">3 Kasım 1918</span>
+                    <h2 class="timeline-title"> Musul'un İngiliz İşgali</h2>
+                    <p class="timeline-description">İngilizler Musul'u işgal etti.</p>
+                </div>
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97">
+    <span class="timeline-date">13 Kasım 1918</span>
+    <h2 class="timeline-title">Geldikleri Gibi Giderler!</h2>
+    <p class="timeline-description">Mustafa Kemal, İstanbul'a geldiğinde işgal donanmasını görünce o meşhur sözünü söyledi.</p>
+</div>
+                <div class="timeline-item active" data-lat="41.01" data-lng="28.97">
+                    <span class="timeline-date">13 Kasım 1918</span>
+                    <h2 class="timeline-title"> İstanbul'un Fiili İşgali</h2>
+                    <p class="timeline-description">İtilaf donanması İstanbul'a demirledi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="36.85" data-lng="36.22">
+                    <span class="timeline-date">11 Aralık 1918</span>
+                    <h2 class="timeline-title"> Dörtyol'da İlk Silahlı Direniş</h2>
+                    <p class="timeline-description">Anadolu'daki ilk direniş Hatay Dörtyol'da başladı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97">
+                    <span class="timeline-date">21 Aralık 1918</span>
+                    <h2 class="timeline-title"> Osmanlı Mebusan Meclisi'nin Feshi</h2>
+                    <p class="timeline-description">Sultan Vahdettin meclisi kapattı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="38.42" data-lng="27.14">
+                    <span class="timeline-date">15 Mayıs 1919</span>
+                    <h2 class="timeline-title"> İzmir'in İşgali</h2>
+                    <p class="timeline-description">Yunan kuvvetleri İzmir'i işgal etti.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="41.29" data-lng="36.33">
+                    <span class="timeline-date">19 Mayıs 1919</span>
+                    <h2 class="timeline-title"> Mustafa Kemal'in Samsun'a Çıkışı</h2>
+                    <p class="timeline-description">Milli Mücadele Samsun'da başladı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="40.97" data-lng="35.50">
+                    <span class="timeline-date">28 Mayıs 1919</span>
+                    <h2 class="timeline-title"> Havza Genelgesi</h2>
+                    <p class="timeline-description">Halk direnişe çağrıldı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="40.65" data-lng="35.83">
+                    <span class="timeline-date">22 Haziran 1919</span>
+                    <h2 class="timeline-title"> Amasya Genelgesi</h2>
+                    <p class="timeline-description">Kurtuluşun yöntemi Amasya'da ilan edildi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.90" data-lng="41.27">
+                    <span class="timeline-date">23 Temmuz 1919</span>
+                    <h2 class="timeline-title"> Erzurum Kongresi</h2>
+                    <p class="timeline-description">Vatan bütündür kararı alındı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.75" data-lng="37.01">
+                    <span class="timeline-date">4 Eylül 1919</span>
+                    <h2 class="timeline-title"> Sivas Kongresi</h2>
+                    <p class="timeline-description">Cemiyetler tek çatı altında birleşti.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="40.65" data-lng="35.83">
+                    <span class="timeline-date">20-22 Ekim 1919</span>
+                    <h2 class="timeline-title"> Amasya Görüşmeleri</h2>
+                    <p class="timeline-description">İstanbul Hükümeti Temsil Heyeti'ni tanıdı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.93" data-lng="32.85">
+                    <span class="timeline-date">27 Aralık 1919</span>
+                    <h2 class="timeline-title"> Mustafa Kemal'in Ankara'ya Gelişi</h2>
+                    <p class="timeline-description">Ankara merkez seçildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97">
+                    <span class="timeline-date">12 Ocak 1920</span>
+                    <h2 class="timeline-title"> Son Osmanlı Mebusan Meclisi</h2>
+                    <p class="timeline-description">İstanbul'da toplandı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97">
+                    <span class="timeline-date">28 Ocak 1920</span>
+                    <h2 class="timeline-title"> Misak-ı Milli'nin Kabulü</h2>
+                    <p class="timeline-description">Bağımsızlık sınırları çizildi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="37.57" data-lng="36.92">
+                    <span class="timeline-date">12 Şubat 1920</span>
+                    <h2 class="timeline-title"> Maraş'ın Kurtuluşu</h2>
+                    <p class="timeline-description">Halk kahramanca şehri kurtardı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97">
+                    <span class="timeline-date">16 Mart 1920</span>
+                    <h2 class="timeline-title"> İstanbul'un Resmen İşgali</h2>
+                    <p class="timeline-description">İtilaf güçleri şehri kontrol altına aldı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.93" data-lng="32.85">
+                    <span class="timeline-date">19 Mart 1920</span>
+                    <h2 class="timeline-title"> Ankara'da Seçim Talimatı</h2>
+                    <p class="timeline-description">Yeni meclis hazırlıkları başladı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="37.16" data-lng="38.79">
+                    <span class="timeline-date">10 Nisan 1920</span>
+                    <h2 class="timeline-title"> Urfa'nın Kurtuluşu</h2>
+                    <p class="timeline-description">Fransız işgali sona erdi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">23 Nisan 1920</span>
+                    <h2 class="timeline-title"> TBMM'nin Açılması</h2>
+                    <p class="timeline-description">Milli egemenlik Ankara'da ilan edildi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">29 Nisan 1920</span>
+                    <h2 class="timeline-title"> Hıyanet-i Vataniye Kanunu</h2>
+                    <p class="timeline-description">Meclise karşı çıkanlara karşı yasa.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">3 Mayıs 1920</span>
+                    <h2 class="timeline-title"> İlk İcra Vekilleri Heyeti</h2>
+                    <p class="timeline-description">Hükümet kuruldu.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.00" data-lng="33.00">
+                    <span class="timeline-date">Mayıs-Eylül 1920</span>
+                    <h2 class="timeline-title"> TBMM'ye Karşı Ayaklanmalar</h2>
+                    <p class="timeline-description">İç isyanlarla mücadele edildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="40.18" data-lng="29.06">
+                    <span class="timeline-date">8 Temmuz 1920</span>
+                    <h2 class="timeline-title"> Bursa'nın Yunan İşgali</h2>
+                    <p class="timeline-description">Bursa işgal edildi, meclise siyah örtü serildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="48.82" data-lng="2.21">
+                    <span class="timeline-date">10 Ağustos 1920</span>
+                    <h2 class="timeline-title"> Sevr Antlaşması İmzalanması</h2>
+                    <p class="timeline-description">Paris/Sevr'de imzalandı; geçersiz sayıldı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">18 Eylül 1920</span>
+                    <h2 class="timeline-title"> İstiklal Mahkemelerinin Kurulması</h2>
+                    <p class="timeline-description">Adalet ve otorite sağlandı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">10 Kasım 1920</span>
+                    <h2 class="timeline-title"> Düzenli Ordu'nun Kurulması</h2>
+                    <p class="timeline-description">Batı cephesinde düzenli birlikler oluşturuldu.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="40.78" data-lng="43.84">
+                    <span class="timeline-date">2 Aralık 1920</span>
+                    <h2 class="timeline-title"> Gümrü Antlaşması</h2>
+                    <p class="timeline-description">Doğu Cephesi kapandı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">20 Ocak 1921</span>
+                    <h2 class="timeline-title"> Teşkilat-ı Esasiye (Anayasa)</h2>
+                    <p class="timeline-description">İlk anayasa kabul edildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.84" data-lng="30.08">
+                    <span class="timeline-date">6-11 Ocak 1921</span>
+                    <h2 class="timeline-title"> I. İnönü Zaferi</h2>
+                    <p class="timeline-description">Düzenli ordunun ilk başarısı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="51.50" data-lng="-0.12">
+                    <span class="timeline-date">23 Şubat 1921</span>
+                    <h2 class="timeline-title"> Londra Konferansı</h2>
+                    <p class="timeline-description">TBMM dünyaya tanıtıldı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">12 Mart 1921</span>
+                    <h2 class="timeline-title"> İstiklal Marşı'nın Kabulü</h2>
+                    <p class="timeline-description">Milli marşımız seçildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="55.75" data-lng="37.61">
+                    <span class="timeline-date">16 Mart 1921</span>
+                    <h2 class="timeline-title"> Moskova Antlaşması</h2>
+                    <p class="timeline-description">Sovyet Rusya ile imzalandı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.84" data-lng="30.08">
+                    <span class="timeline-date">23 Mart - 1 Nisan 1921</span>
+                    <h2 class="timeline-title"> II. İnönü Zaferi</h2>
+                    <p class="timeline-description">"Milletin makus talihi yenildi."</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.42" data-lng="29.98">
+                    <span class="timeline-date">10-24 Temmuz 1921</span>
+                    <h2 class="timeline-title"> Kütahya-Eskişehir Muharebeleri</h2>
+                    <p class="timeline-description">Ordu Sakarya'nın doğusuna çekildi.</p>
+                </div>
+<div class="timeline-item" data-lat="39.74" data-lng="30.52">
+    <span class="timeline-date">15-21 Temmuz 1921</span>
+    <h2 class="timeline-title">Maarif Kongresi</h2>
+    <p class="timeline-description">Savaşın en şiddetli anında Ankara'da eğitim şurası toplanarak cehaletle savaş başlatıldı.</p>
+</div>
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">5 Ağustos 1921</span>
+                    <h2 class="timeline-title"> Başkomutanlık Kanunu</h2>
+                    <p class="timeline-description">Mustafa Kemal'e tam yetki verildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">7-8 Ağustos 1921</span>
+                    <h2 class="timeline-title"> Tekâlif-i Millîye Emirleri</h2>
+                    <p class="timeline-description">Halk orduya desteğe çağrıldı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.58" data-lng="32.12">
+                    <span class="timeline-date">23 Ağustos - 13 Eylül 1921</span>
+                    <h2 class="timeline-title"></h2>Sakarya Meydan Muharebesi</h2>
+                    <p class="timeline-description">Savunma savaşı sona erdi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">19 Eylül 1921</span>
+                    <h2 class="timeline-title"> Mareşallik ve Gazilik Unvanları</h2>
+                    <p class="timeline-description">Atatürk'e rütbe ve unvan verildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="40.64" data-lng="42.98">
+                    <span class="timeline-date">13 Ekim 1921</span>
+                    <h2 class="timeline-title"> Kars Antlaşması</h2>
+                    <p class="timeline-description">Doğu sınırı kesinleşti.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">20 Ekim 1921</span>
+                    <h2 class="timeline-title"> Ankara Antlaşması</h2>
+                    <p class="timeline-description">Fransa ile imzalandı, Güney cephesi kapandı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="38.67" data-lng="30.49">
+                    <span class="timeline-date">26 Ağustos 1922</span>
+                    <h2 class="timeline-title"> Büyük Taarruz'un Başlaması</h2>
+                    <p class="timeline-description">Afyon Kocatepe'den saldırı başladı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="38.85" data-lng="30.05">
+                    <span class="timeline-date">30 Ağustos 1922</span>
+                    <h2 class="timeline-title"> Başkomutanlık Meydan Muharebesi</h2>
+                    <p class="timeline-description">Yunan ordusu Dumlupınar'da bozguna uğratıldı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="38.42" data-lng="27.14">
+                    <span class="timeline-date">9 Eylül 1922</span>
+                    <h2 class="timeline-title"> İzmir'in Kurtuluşu</h2>
+                    <p class="timeline-description">Yunan ordusu denize döküldü.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="40.37" data-lng="28.88">
+                    <span class="timeline-date">11 Ekim 1922</span>
+                    <h2 class="timeline-title"> Mudanya Mütarekesi</h2>
+                    <p class="timeline-description">Sıcak savaş bitti.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">1 Kasım 1922</span>
+                    <h2 class="timeline-title"> Saltanatın Kaldırılması</h2>
+                    <p class="timeline-description">Osmanlı devri resmen bitti.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97">
+                    <span class="timeline-date">17 Kasım 1922</span>
+                    <h2 class="timeline-title"> Son Padişahın Terki</h2>
+                    <p class="timeline-description">Vahdettin ülkeden ayrıldı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="46.51" data-lng="6.63">
+                    <span class="timeline-date">20 Kasım 1922</span>
+                    <h2 class="timeline-title"> Lozan Konferansı'nın Başlaması</h2>
+                    <p class="timeline-description">İsviçre'de barış görüşmeleri başladı.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="38.42" data-lng="27.14">
+                    <span class="timeline-date">14 Ocak 1923</span>
+                    <h2 class="timeline-title"> Zübeyde Hanım'ın Vefatı</h2>
+                    <p class="timeline-description">Atatürk'ün annesi İzmir'de vefat etti.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="38.42" data-lng="27.14">
+                    <span class="timeline-date">17 Şubat 1923</span>
+                    <h2 class="timeline-title"> İzmir İktisat Kongresi</h2>
+                    <p class="timeline-description">Ekonomik bağımsızlık planlandı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="46.51" data-lng="6.63">
+                    <span class="timeline-date">24 Temmuz 1923</span>
+                    <h2 class="timeline-title"> Lozan Antlaşması</h2>
+                    <p class="timeline-description">Yeni Türk Devleti'nin sınırlarını ve bağımsızlığını tüm dünyaya kabul ettiren 'siyasi ve hukuki tapu' belgesidir. Kapitülasyonların kesin olarak kaldırılmasıyla ekonomik bağımsızlık kazanılmış, asırlık 'Şark Meselesi' Türkiye lehine çözülmüştür..</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">13 Ekim 1923</span>
+                    <h2 class="timeline-title"> Ankara'nın Başkent İlan Edilmesi</h2>
+                    <p class="timeline-description">Ankara resmen merkez oldu.</p>
+                </div>
+
+                
+                    
+                    
+                    
+                
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">3 Mart 1924</span>
+                    <h2 class="timeline-title"> Hilafetin Kaldırılması</h2>
+                    <p class="timeline-description">Laiklik yolunda dev adım.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">3 Mart 1924</span>
+                    <h2 class="timeline-title"> Tevhid-i Tedrisat Kanunu</h2>
+                    <p class="timeline-description">Eğitimde birlik sağlandı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">20 Nisan 1924</span>
+                    <h2 class="timeline-title"> 1924 Anayasası</h2>
+                    <p class="timeline-description">Cumhuriyet anayasası kabul edildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">17 Kasım 1924</span>
+                    <h2 class="timeline-title"> Terakkiperver Cumhuriyet Fırkası</h2>
+                    <p class="timeline-description">İlk muhalefet partisi kuruldu.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="38.35" data-lng="40.00">
+                    <span class="timeline-date">13 Şubat 1925</span>
+                    <h2 class="timeline-title"> Şeyh Sait İsyanı</h2>
+                    <p class="timeline-description">Doğuda rejim karşıtı isyan.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">3 Mart 1925</span>
+                    <h2 class="timeline-title"> Takrir-i Sükûn Kanunu</h2>
+                    <p class="timeline-description">Huzuru sağlamak için özel yasa.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">17 Şubat 1925</span>
+                    <h2 class="timeline-title"> Aşar Vergisinin Kaldırılması</h2>
+                    <p class="timeline-description">Çiftçinin yükü hafifletildi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="41.37" data-lng="33.77">
+                    <span class="timeline-date">27 Ağustos 1925</span>
+                    <h2 class="timeline-title"> Şapka İnkılabı</h2>
+                    <p class="timeline-description">Kastamonu'da tanıtıldı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">25 Kasım 1925</span>
+                    <h2 class="timeline-title"> Şapka Kanunu</h2>
+                    <p class="timeline-description">Kıyafet düzenlemesi yasalaştı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">30 Kasım 1925</span>
+                    <h2 class="timeline-title"> Tekke ve Zaviyelerin Kapatılması</h2>
+                    <p class="timeline-description">Sosyal alanda laiklik.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">26 Aralık 1925</span>
+                    <h2 class="timeline-title"> Takvim ve Saat Kabulü</h2>
+                    <p class="timeline-description">Uluslararası standartlara geçildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">17 Şubat 1926</span>
+                    <h2 class="timeline-title"> Türk Medeni Kanunu</h2>
+                    <p class="timeline-description">Hukuk devrimi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">1 Mart 1926</span>
+                    <h2 class="timeline-title"> Türk Ceza Kanunu</h2>
+                    <p class="timeline-description">Modern ceza yasası.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="38.42" data-lng="27.14">
+                    <span class="timeline-date">16 Haziran 1926</span>
+                    <h2 class="timeline-title"> İzmir Suikastı Girişimi</h2>
+                    <p class="timeline-description">Atatürk'e suikast planı önlendi.</p>
+                </div>
+<div class="timeline-item" data-lat="41.01" data-lng="28.97">
+    <span class="timeline-date">1 Temmuz 1926</span>
+    <h2 class="timeline-title">Kabotaj Kanunu</h2>
+    <p class="timeline-description">Türk karasularında gemi işletme hakkı sadece Türk vatandaşlarına verildi; denizlerde tam bağımsızlık sağlandı.</p>
+</div>
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">15-20 Ekim 1927</span>
+                    <h2 class="timeline-title"> Büyük Nutuk'un Okunması</h2>
+                    <p class="timeline-description">Tarih mecliste anlatıldı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">28 Ekim 1927</span>
+                    <h2 class="timeline-title"> İkinci Kez Cumhurbaşkanı</h2>
+                    <p class="timeline-description">Atatürk tekrar seçildi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">10 Nisan 1928</span>
+                    <h2 class="timeline-title"> Anayasa Değişikliği</h2>
+                    <p class="timeline-description">Laiklik pekiştirildi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">1 Kasım 1928</span>
+                    <h2 class="timeline-title"> Harf İnkılabı</h2>
+                    <p class="timeline-description">Yeni Türk alfabesi kabul edildi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">24 Kasım 1928</span>
+                    <h2 class="timeline-title"> Millet Mektepleri</h2>
+                    <p class="timeline-description">Okuma yazma seferberliği.</p>
+                </div>
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97" data-img="https://upload.wikimedia.org/wikipedia/commons/e/e4/Mustafa_Kemal_Ataturk_teaching_the_new_Latin_alphabet_on_a_blackboard_in_Gulpane_Park_on_September_20%2C_1928.jpg">
+    <span class="timeline-date">24 Kasım 1928</span>
+    <h2 class="timeline-title">Millet Mektepleri ve Başöğretmenlik</h2>
+    <p class="timeline-description">Mustafa Kemal, kara tahta başında yeni Türk harflerini halka bizzat öğretti ve Başöğretmen unvanını aldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86" data-img="https://im.haberturk.com/2020/12/05/ver1607158732/2893547_810x458.jpg">
+    <span class="timeline-date">5 Aralık 1934</span>
+    <h2 class="timeline-title">Türk Kadınına Seçme ve Seçilme Hakkı</h2>
+    <p class="timeline-description">Dünyadaki birçok ülkeden önce Türk kadınına siyasi temsil hakkı tanındı.</p>
+</div>
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">27 Mayıs 1929</span>
+                    <h2 class="timeline-title"> Gümrük Tarifesi Kanunu</h2>
+                    <p class="timeline-description">Milli ekonomi korundu.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">3 Nisan 1930</span>
+                    <h2 class="timeline-title"> Belediye Seçimlerinde Kadınlar</h2>
+                    <p class="timeline-description">Kadınlara ilk siyasi haklar.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">11 Haziran 1930</span>
+                    <h2 class="timeline-title"> Merkez Bankası Kuruluşu</h2>
+                    <p class="timeline-description">Para politikası bağımsızlaştı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">12 Ağustos 1930</span>
+                    <h2 class="timeline-title"> Serbest Cumhuriyet Fırkası</h2>
+                    <p class="timeline-description">Çok partili deneme.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="38.60" data-lng="27.07">
+                    <span class="timeline-date">23 Aralık 1930</span>
+                    <h2 class="timeline-title"> Menemen Olayı</h2>
+                    <p class="timeline-description">Asteğmen Kubilay'ın şehit edildiği bu olay, Cumhuriyet rejimine ve laik düzene karşı yapılmış en sert saldırılardan biridir. Bu olaydan sonra bölgede sıkıyönetim ilan edilmiş ve failler kurulan askeri mahkemede yargılanmıştır. Atatürk, bu olayı 'Cumhuriyet için bir sınav' olarak nitelendirmiştir.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">15 Nisan 1931</span>
+                    <h2 class="timeline-title"> Türk Tarih Kurumu</h2>
+                    <p class="timeline-description">Tarih araştırmaları başladı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">4 Mayıs 1931</span>
+                    <h2 class="timeline-title"> Üçüncü Kez Cumhurbaşkanı</h2>
+                    <p class="timeline-description">Atatürk güven tazeledi.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">12 Temmuz 1932</span>
+                    <h2 class="timeline-title"> Türk Dil Kurumu</h2>
+                    <p class="timeline-description">Dil devrimi çalışmaları.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="46.20" data-lng="6.14">
+                    <span class="timeline-date">9 Eylül 1932</span>
+                    <h2 class="timeline-title"> Milletler Cemiyeti Üyeliği</h2>
+                    <p class="timeline-description">Türkiye dünya barış birliğinde.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97">
+                    <span class="timeline-date">31 Mayıs 1933</span>
+                    <h2 class="timeline-title"> Darülfünun Kapatılması</h2>
+                    <p class="timeline-description">Üniversite reformu başladı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="41.01" data-lng="28.97">
+                    <span class="timeline-date">1 Ağustos 1933</span>
+                    <h2 class="timeline-title"> İstanbul Üniversitesi Açılışı</h2>
+                    <p class="timeline-description">İlk modern üniversite.</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">29 Ekim 1933</span>
+                    <h2 class="timeline-title"> Onuncu Yıl Nutku</h2>
+                    <p class="timeline-description">"Ne mutlu Türk'üm diyene!"</p>
+                </div>
+
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">21 Haziran 1934</span>
+                    <h2 class="timeline-title"> Soyadı Kanunu</h2>
+                    <p class="timeline-description">Karışıklıklar sona erdi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">24 Kasım 1934</span>
+                    <h2 class="timeline-title"> Atatürk Soyadı Verilmesi</h2>
+                    <p class="timeline-description">Meclis tarafından verildi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">5 Aralık 1934</span>
+                    <h2 class="timeline-title"> Kadınlara Milletvekili Seçme Seçilme</h2>
+                    <p class="timeline-description">Tam siyasi haklar sağlandı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">29 Mayıs 1935</span>
+                    <h2 class="timeline-title"> Türkkuşu'nun Kurulması</h2>
+                    <p class="timeline-description">Havacılık eğitimi başladı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">14 Haziran 1935</span>
+                    <h2 class="timeline-title"> Etibank'ın Kurulması</h2>
+                    <p class="timeline-description">Maden ve enerji bankası.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.81" data-lng="32.57">
+                    <span class="timeline-date">1936</span>
+                    <h2 class="timeline-title"> Sabiha Gökçen Savaş Pilotu</h2>
+                    <p class="timeline-description">Dünyanın ilk kadın savaş pilotu.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="46.43" data-lng="6.91">
+                    <span class="timeline-date">20 Temmuz 1936</span>
+                    <h2 class="timeline-title"> Montrö Boğazlar Sözleşmesi</h2>
+                    <p class="timeline-description">Boğazlar tam hakimiyete girdi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">10 Ocak 1937</span>
+                    <h2 class="timeline-title"> İlkelerin Anayasaya Girmesi</h2>
+                    <p class="timeline-description">6 Ok anayasada yer aldı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.94" data-lng="32.86">
+                    <span class="timeline-date">29 Mayıs 1937</span>
+                    <h2 class="timeline-title"> Denizbank'ın Kurulması</h2>
+                    <p class="timeline-description">Denizcilik desteklendi.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="36.20" data-lng="36.16">
+                    <span class="timeline-date">2 Eylül 1938</span>
+                    <h2 class="timeline-title"> Hatay Cumhuriyeti Kuruluşu</h2>
+                    <p class="timeline-description">Bağımsız Hatay kuruldu.</p>
+                </div>
+                <div class="timeline-item" data-lat="37.86" data-lng="27.84">
+    <span class="timeline-date">9 Ekim 1937</span>
+    <h2 class="timeline-title">Nazilli Sümerbank Basma Fabrikası</h2>
+    <p class="timeline-description">Atatürk'ün katılımıyla açılan fabrika, "sosyal fabrika" modelinin dünyadaki ilk örneklerindendir.</p>
+</div>
+                <div class="timeline-item" data-lat="41.0395" data-lng="28.9984">
+                    <span class="timeline-date">10 Kasım 1938</span>
+                    <h2 class="timeline-title"> Atatürk'ün Vefatı</h2>
+                    <p class="timeline-description">Dolmabahçe Sarayı.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="39.93" data-lng="32.85">
+                    <span class="timeline-date">21 Kasım 1938</span>
+                    <h2 class="timeline-title"> Atatürk'ün Cenaze Töreni</h2>
+                    <p class="timeline-description">Ankara Etnografya Müzesi'ne nakil.</p>
+                </div>
+                
+                <div class="timeline-item" data-lat="36.20" data-lng="36.16">
+                    <span class="timeline-date">29 Haziran 1939</span>
+                    <h2 class="timeline-title"> Hatay'ın Anavatana Katılması</h2>
+                    <p class="timeline-description">Atatürk’ün büyük diplomatik çabaları ve 'Şahsi meselem' diyerek hasta yatağındayken bile takip ettiği Hatay sorunu, 1939'da Hatay Meclisi'nin aldığı kararla Türkiye Cumhuriyeti'ne katılma kararıyla sonuçlanmıştır. Bu, Misak-ı Milli sınırlarının tamamlanması yolundaki en büyük adımlardan biridir.</p>
+                </div><div id="timeline-slider-container">
+            <div class="timeline-item" data-lat="40.63" data-lng="22.94">
+    <span class="timeline-date">19 Mayıs 1881</span>
+    <h2 class="timeline-title">Mustafa Kemal'in Doğumu</h2>
+    <p class="timeline-description">Atatürk, Selanik'te Koca Kasım Paşa Mahallesi'ndeki pembe evde dünyaya geldi (Doğum günü sembolik olarak 19 Mayıs kabul edilir).</p>
+</div>
+
+<div class="timeline-item" data-lat="40.63" data-lng="22.94">
+    <span class="timeline-date">01 Ocak 1893</span>
+    <h2 class="timeline-title">Kemal Adını Alması</h2>
+    <p class="timeline-description">Selanik Askeri Rüştiyesi'nde matematik öğretmeni Yüzbaşı Mustafa Efendi tarafından kendisine "Kemal" adı verildi.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.04" data-lng="28.98">
+    <span class="timeline-date">13 Mart 1899</span>
+    <h2 class="timeline-title">İstanbul Harp Okulu'na Girişi</h2>
+    <p class="timeline-description">Manastır Askeri İdadisi'ni bitiren Mustafa Kemal, İstanbul Pangaltı'daki Harp Okulu'na (Mekteb-i Harbiye) girdi.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.04" data-lng="28.98">
+    <span class="timeline-date">10 Şubat 1902</span>
+    <h2 class="timeline-title">Harp Akademisi'ne Girişi</h2>
+    <p class="timeline-description">Harp Okulu'nu teğmen rütbesiyle tamamlayıp, kurmaylık eğitimi için Harp Akademisi'ne (Erkan-ı Harbiye) başladı.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.01" data-lng="28.97">
+    <span class="timeline-date">13 Nisan 1909</span>
+    <h2 class="timeline-title">31 Mart Vakası</h2>
+    <p class="timeline-description">Mustafa Kemal, İstanbul'da çıkan isyanı bastırmak üzere Selanik'ten yola çıkan Hareket Ordusu'nda Kurmay Başkanı olarak görev aldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="42.00" data-lng="21.00">
+    <span class="timeline-date">24 Ekim 1912</span>
+    <h2 class="timeline-title">Balkan Savaşları</h2>
+    <p class="timeline-description">Osmanlı İmparatorluğu Balkan devletleriyle savaşa girdi, Mustafa Kemal Gelibolu yarımadasının savunmasında görev aldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="40.23" data-lng="26.28">
+    <span class="timeline-date">25 Nisan 1915</span>
+    <h2 class="timeline-title">Arıburnu Çıkarması</h2>
+    <p class="timeline-description">"Ben size taarruzu değil, ölmeyi emrediyorum!" sözüyle 57. Alay'ı yöneterek Anzak ilerleyişini durdurdu.</p>
+</div>
+
+<div class="timeline-item" data-lat="40.30" data-lng="26.30">
+    <span class="timeline-date">09 Ağustos 1915</span>
+    <h2 class="timeline-title">Birinci Anafartalar Zaferi</h2>
+    <p class="timeline-description">Mustafa Kemal, Anafartalar Grup Komutanı olarak İngiliz kuvvetlerini bozguna uğrattı ve "Anafartalar Kahramanı" olarak anılmaya başlandı.</p>
+</div>
+
+<div class="timeline-item" data-lat="37.91" data-lng="40.23">
+    <span class="timeline-date">16 Şubat 1916</span>
+    <h2 class="timeline-title">16. Kolordu Komutanlığı</h2>
+    <p class="timeline-description">Mustafa Kemal, Doğu Cephesi'nde Rus ilerleyişini durdurmak üzere Diyarbakır'daki 16. Kolordu'nun başına atandı.</p>
+</div>
+
+<div class="timeline-item" data-lat="38.39" data-lng="42.10">
+    <span class="timeline-date">07 Ağustos 1916</span>
+    <h2 class="timeline-title">Muş ve Bitlis'in Kurtarılışı</h2>
+    <p class="timeline-description">Rus kuvvetlerine karşı başarılı bir taarruz gerçekleştirerek Muş ve Bitlis'i düşman işgalinden kurtardı.</p>
+</div>
+
+<div class="timeline-item" data-lat="36.20" data-lng="37.13">
+    <span class="timeline-date">26 Ekim 1918</span>
+    <h2 class="timeline-title">Halep Savunması</h2>
+    <p class="timeline-description">Mustafa Kemal komutasındaki kuvvetler, Halep'in kuzeyinde İngiliz-Arap ordularını durdurarak Anadolu'nun işgalini geciktirdi.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.64" data-lng="27.88">
+    <span class="timeline-date">26 Haziran 1919</span>
+    <h2 class="timeline-title">Balıkesir Kongresi</h2>
+    <p class="timeline-description">Yunan işgaline karşı Batı Anadolu'da direnişin örgütlendiği önemli bölgesel kongrelerden biri toplandı.</p>
+</div>
+
+<div class="timeline-item" data-lat="38.35" data-lng="28.51">
+    <span class="timeline-date">16 Ağustos 1919</span>
+    <h2 class="timeline-title">Alaşehir Kongresi</h2>
+    <p class="timeline-description">Kuvayı Milliye birliklerinin sevk ve idaresini sağlamak amacıyla bölge temsilcileri Alaşehir'de bir araya geldi.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.75" data-lng="37.01">
+    <span class="timeline-date">14 Eylül 1919</span>
+    <h2 class="timeline-title">İrade-i Milliye Gazetesi</h2>
+    <p class="timeline-description">Sivas Kongresi kararlarını ve Milli Mücadele'nin haklılığını halka duyurmak için Atatürk'ün talimatıyla gazete çıkarılmaya başlandı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">10 Ocak 1920</span>
+    <h2 class="timeline-title">Hakimiyet-i Milliye Gazetesi</h2>
+    <p class="timeline-description">Milli Mücadele'nin yarı resmi yayın organı olarak Ankara'da yayına başladı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">06 Nisan 1920</span>
+    <h2 class="timeline-title">Anadolu Ajansı'nın Kurulması</h2>
+    <p class="timeline-description">Mustafa Kemal'in talimatıyla, Halide Edip ve Yunus Nadi tarafından kurtuluş savaşının sesini dünyaya duyurmak için kuruldu.</p>
+</div>
+
+<div class="timeline-item" data-lat="37.42" data-lng="34.87">
+    <span class="timeline-date">05 Ağustos 1920</span>
+    <h2 class="timeline-title">Pozantı Kongresi</h2>
+    <p class="timeline-description">Mustafa Kemal'in de katılımıyla Adana ve çevresindeki Fransız işgaline karşı direnişi organize etmek için toplandı.</p>
+</div>
+
+<div class="timeline-item" data-lat="40.14" data-lng="29.97">
+    <span class="timeline-date">05 Aralık 1920</span>
+    <h2 class="timeline-title">Bilecik Görüşmesi</h2>
+    <p class="timeline-description">TBMM Hükümeti ile İstanbul Hükümeti temsilcileri arasında gerçekleşti, Ankara'nın meşruiyeti güçlendi.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.75" data-lng="37.01">
+    <span class="timeline-date">06 Mart 1921</span>
+    <h2 class="timeline-title">Koçgiri İsyanı</h2>
+    <p class="timeline-description">Sivas, Erzincan ve Tunceli yöresinde çıkan iç isyan, Merkez Ordusu Komutanı Nurettin Paşa tarafından bastırıldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.45" data-lng="31.79">
+    <span class="timeline-date">21 Haziran 1921</span>
+    <h2 class="timeline-title">Fransızların Zonguldak'tan Çekilmesi</h2>
+    <p class="timeline-description">Ankara Hükümeti'nin kazandığı diplomatik ve askeri başarılar sonucu Fransız askerleri Zonguldak'ı terk etti.</p>
+</div>
+
+<div class="timeline-item" data-lat="36.89" data-lng="30.71">
+    <span class="timeline-date">05 Temmuz 1921</span>
+    <h2 class="timeline-title">İtalyanların Antalya'dan Çekilmesi</h2>
+    <p class="timeline-description">İkinci İnönü Zaferi'nin ardından Anadolu'da tutunamayacağını anlayan İtalyan birlikleri Antalya'yı tamamen boşalttı.</p>
+</div>
+
+<div class="timeline-item" data-lat="38.35" data-lng="31.41">
+    <span class="timeline-date">28 Temmuz 1922</span>
+    <h2 class="timeline-title">Akşehir Futbol Maçı (Gizli Toplantı)</h2>
+    <p class="timeline-description">Büyük Taarruz planlarını gizlice görüşmek için komutanlar, Akşehir'de düzenlenen bir futbol maçı bahanesiyle bir araya geldi.</p>
+</div>
+
+<div class="timeline-item" data-lat="38.41" data-lng="27.12">
+    <span class="timeline-date">09 Eylül 1922</span>
+    <h2 class="timeline-title">Hükümet Konağı'na Bayrak Çekilmesi</h2>
+    <p class="timeline-description">İzmir'e giren Türk süvarilerinden Yüzbaşı Şerafettin, yaralı olmasına rağmen İzmir Hükümet Konağı'na Türk bayrağını çekti.</p>
+</div>
+
+<div class="timeline-item" data-lat="40.15" data-lng="26.40">
+    <span class="timeline-date">23 Eylül 1922</span>
+    <h2 class="timeline-title">Çanakkale Krizi</h2>
+    <p class="timeline-description">İzmir'in kurtuluşundan sonra Türk ordusu Çanakkale'ye yöneldi, İngiltere ile sıcak çatışmanın eşiğine gelindi ancak diplomasi kazandı.</p>
+</div>
+
+<div class="timeline-item" data-lat="38.42" data-lng="27.14">
+    <span class="timeline-date">29 Ocak 1923</span>
+    <h2 class="timeline-title">Mustafa Kemal'in Evliliği</h2>
+    <p class="timeline-description">Mustafa Kemal Atatürk, İzmir'de Uşakizade Köşkü'nde Latife Hanım ile modern usullere uygun olarak evlendi.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">26 Ağustos 1924</span>
+    <h2 class="timeline-title">Türkiye İş Bankası'nın Kurulması</h2>
+    <p class="timeline-description">Milli ekonomiyi desteklemek ve Türk müteşebbisini güçlendirmek amacıyla ilk milli banka kuruldu.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.01" data-lng="28.98">
+    <span class="timeline-date">09 Nisan 1924</span>
+    <h2 class="timeline-title">Topkapı Sarayı'nın Müze Yapılması</h2>
+    <p class="timeline-description">Osmanlı hanedanının yüzyıllarca yönetim merkezi olan Topkapı Sarayı, Cumhuriyet döneminde müze olarak halkın ziyaretine açıldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">16 Şubat 1925</span>
+    <h2 class="timeline-title">Türk Tayyare Cemiyeti'nin Kurulması</h2>
+    <p class="timeline-description">Havacılık sanayisini kurmak ve havacılığı sevdirmek amacıyla "İstikbal göklerdedir" vizyonuyla kuruldu (Bugünkü THK).</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">05 Kasım 1925</span>
+    <h2 class="timeline-title">Ankara Hukuk Mektebi'nin Açılışı</h2>
+    <p class="timeline-description">Cumhuriyet'in ihtiyaç duyduğu modern hukukçuları yetiştirmek üzere açılan ilk yükseköğretim kurumu oldu.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.36" data-lng="27.15">
+    <span class="timeline-date">26 Kasım 1926</span>
+    <h2 class="timeline-title">Alpullu Şeker Fabrikası</h2>
+    <p class="timeline-description">Kırklareli'nde kurulan ve Türkiye'de ilk şeker üretimini gerçekleştiren sanayi tesisi törenle açıldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="38.68" data-lng="29.40">
+    <span class="timeline-date">17 Aralık 1926</span>
+    <h2 class="timeline-title">Uşak Şeker Fabrikası'nın Açılışı</h2>
+    <p class="timeline-description">Nuri Şeker'in öncülüğünde yerel halkın katkılarıyla kurulan, Anadolu'nun sanayileşme hamlesinin sembollerinden biri açıldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="38.72" data-lng="35.48">
+    <span class="timeline-date">15 Ağustos 1926</span>
+    <h2 class="timeline-title">Kayseri Uçak Fabrikası (TOMTAŞ)</h2>
+    <p class="timeline-description">Türkiye'nin ilk uçak fabrikası Kayseri'de açıldı ve Cumhuriyet'in ilk yıllarında yerli uçak üretimi başladı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">28 Ekim 1927</span>
+    <h2 class="timeline-title">İlk Genel Nüfus Sayımı</h2>
+    <p class="timeline-description">Cumhuriyet döneminin ilk resmi nüfus sayımı yapıldı ve Türkiye'nin nüfusu 13.6 milyon olarak belirlendi.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">06 Mayıs 1927</span>
+    <h2 class="timeline-title">Ankara Radyosu'nun Açılışı</h2>
+    <p class="timeline-description">Halka modern dünyayı tanıtmak ve haber akışını sağlamak amacıyla Ankara Radyosu düzenli yayınlarına başladı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">27 Mayıs 1928</span>
+    <h2 class="timeline-title">Hıfzıssıhha Enstitüsü'nün Kurulması</h2>
+    <p class="timeline-description">Halk sağlığını korumak, aşı ve serum üretmek amacıyla Sağlık Bakanı Refik Saydam önderliğinde kuruldu.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">01 Ocak 1929</span>
+    <h2 class="timeline-title">Anadolu Demiryolları'nın Millileştirilmesi</h2>
+    <p class="timeline-description">Yabancı şirketlerin elinde bulunan demiryolu ağları satın alınarak devletleştirildi, "demir ağlarla" örme politikası hızlandı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">19 Şubat 1932</span>
+    <h2 class="timeline-title">Halkevleri'nin Açılması</h2>
+    <p class="timeline-description">Cumhuriyetin kültür ve aydınlanma devrimini halka yaymak için 14 ilde Halkevleri açıldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="50.49" data-lng="5.86">
+    <span class="timeline-date">31 Temmuz 1932</span>
+    <h2 class="timeline-title">Keriman Halis'in Dünya Güzeli Seçilmesi</h2>
+    <p class="timeline-description">Belçika'nın Spa kentinde düzenlenen yarışmada Keriman Halis "Dünya Güzeli" (Kainat Güzeli) seçilerek Türk kadınını temsil etti.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">11 Temmuz 1933</span>
+    <h2 class="timeline-title">Sümerbank'ın Resmen Kurulması</h2>
+    <p class="timeline-description">Devletçilik politikası kapsamında tekstil, kağıt ve dokuma gibi sanayi yatırımlarını yönetmek üzere faaliyete geçti.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">20 Mayıs 1933</span>
+    <h2 class="timeline-title">Devlet Hava Yolları'nın Kurulması</h2>
+    <p class="timeline-description">Türkiye'de sivil havacılığı başlatmak amacıyla kurulan "Havayolları Devlet İşletme İdaresi" bugünkü THY'nin temelini attı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">19 Haziran 1934</span>
+    <h2 class="timeline-title">İlk Türk Operası: Özsoy</h2>
+    <p class="timeline-description">Atatürk'ün isteğiyle İran Şahı Rıza Pehlevi'nin ziyareti onuruna Ahmet Adnan Saygun tarafından bestelenen ilk Türkçe opera sahnelendi.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">14 Haziran 1935</span>
+    <h2 class="timeline-title">MTA'nın Kurulması</h2>
+    <p class="timeline-description">Türkiye'nin yeraltı kaynaklarını araştırmak ve değerlendirmek amacıyla Maden Tetkik ve Arama Enstitüsü kuruldu.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.00" data-lng="28.98">
+    <span class="timeline-date">01 Şubat 1935</span>
+    <h2 class="timeline-title">Ayasofya'nın Müze Yapılması</h2>
+    <p class="timeline-description">Bakanlar Kurulu kararıyla restore edilen Ayasofya, insanlık mirası olarak müze sıfatıyla ziyarete açıldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.94" data-lng="32.86">
+    <span class="timeline-date">06 Mayıs 1936</span>
+    <h2 class="timeline-title">Ankara Devlet Konservatuvarı</h2>
+    <p class="timeline-description">Müzik, tiyatro ve bale alanlarında modern sanatçılar yetiştirmek üzere Paul Hindemith'in de danışmanlığında kuruldu.</p>
+</div>
+
+<div class="timeline-item" data-lat="40.23" data-lng="33.03">
+    <span class="timeline-date">03 Kasım 1936</span>
+    <h2 class="timeline-title">Çubuk Barajı'nın Açılışı</h2>
+    <p class="timeline-description">Cumhuriyet tarihinin ilk barajı olan Çubuk-1 Barajı, Ankara'nın su ihtiyacını karşılamak için Atatürk'ün katılımıyla açıldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.20" data-lng="32.62">
+    <span class="timeline-date">03 Nisan 1937</span>
+    <h2 class="timeline-title">Karabük Demir Çelik Temel Atma</h2>
+    <p class="timeline-description">Ağır sanayinin kalbi sayılan ve "fabrikalar kuran fabrika" olarak bilinen Karabük Demir Çelik Tesisleri'nin temeli atıldı.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.10" data-lng="39.54">
+    <span class="timeline-date">21 Mart 1937</span>
+    <h2 class="timeline-title">Dersim Olayları</h2>
+    <p class="timeline-description">Tunceli (Dersim) bölgesinde devlet otoritesini tesis etme amacıyla başlatılan askeri harekatlar zinciri başladı.</p>
+</div>
+
+<div class="timeline-item" data-lat="41.03" data-lng="29.00">
+    <span class="timeline-date">01 Haziran 1938</span>
+    <h2 class="timeline-title">Savarona Yatı'nın Teslimi</h2>
+    <p class="timeline-description">Hastalığı ilerleyen Atatürk'ün deniz havası alabilmesi için Türk hükümeti tarafından satın alınan Savarona Yatı kendisine tahsis edildi.</p>
+</div>
+
+<div class="timeline-item" data-lat="39.75" data-lng="39.49">
+    <span class="timeline-date">27 Aralık 1939</span>
+    <h2 class="timeline-title">Büyük Erzincan Depremi</h2>
+    <p class="timeline-description">7.9 büyüklüğündeki depremde 33 bine yakın insanımız hayatını kaybetti. Atatürk dönemi sonrasının en acı felaketlerinden biri oldu.</p>
+</div>
+
+
+    <script src="app.js"></script>
+</body>
+</html>

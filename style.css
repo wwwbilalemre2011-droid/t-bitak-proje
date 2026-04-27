@@ -1,0 +1,389 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #1a237e;
+    --primary-light: #e8eaf6;
+    --accent: #ffc107;
+    --text-dark: #2d3436;
+    --text-gray: #636e72;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+#container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- SOL SÜTUN: HARİTA --- */
+#map-container {
+    flex: 2;
+    position: relative;
+    z-index: 10;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+#mapid {
+    height: 100%;
+    width: 100%;
+}
+
+/* --- SAĞ SÜTUN: KRONOLOJİ LİSTESİ --- */
+#timeline-list-container {
+    flex: 1;
+    overflow-y: auto;
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    min-width: 380px;
+}
+
+.header-section {
+    padding: 25px;
+    background: linear-gradient(135deg, var(--primary) 0%, #283593 100%);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-section h1 {
+    margin: 0 0 15px 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+#timeline-search {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    outline: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* --- KRONOLOJİ ÖĞELERİ --- */
+#timeline-events {
+    padding: 20px;
+}
+
+.timeline-item {
+    padding: 20px;
+    border-bottom: 1px solid #edf2f7;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.timeline-item:hover {
+    background-color: var(--primary-light);
+    border-left-color: var(--primary);
+    transform: translateX(5px);
+}
+
+.timeline-date {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.timeline-title {
+    margin: 5px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.timeline-description {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+    margin: 8px 0 0 0;
+}
+
+/* --- TEST ET BUTONU (SAĞ ALT) --- */
+#quiz-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--accent);
+    color: #000;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+
+#quiz-button:hover {
+    transform: scale(1.05);
+}
+
+/* --- YENİLENMİŞ TEST (MODAL) SİSTEMİ --- */
+.modal {
+    display: none; /* JS ile 'flex' yapılacak */
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    align-items: center; /* Dikey ortalama */
+    justify-content: center; /* Yatay ortalama */
+}
+
+.modal-content {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    color: var(--text-gray);
+    cursor: pointer;
+}
+
+#question-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#quiz-title {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.4rem;
+}
+
+#progress {
+    margin-top: 5px;
+    font-weight: 600;
+    color: var(--text-gray);
+}
+
+#quiz-content h2 {
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 25px 0;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+#options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option {
+    background-color: var(--bg-light);
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.quiz-option:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+/* --- MOBİL UYUMLULUK --- */
+@media (max-width: 768px) {
+    #container { flex-direction: column; }
+    #map-container { height: 45vh; flex: none; }
+    #timeline-list-container { min-width: 100%; }
+    #quiz-button { bottom: 20px; right: 20px; padding: 12px 20px; }
+}/* --- MODERN QUIZ ŞIKLARI --- */
+#options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    counter-reset: option-counter;
+}
+
+.quiz-option {
+    position: relative;
+    background-color: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px 18px 55px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: left;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.quiz-option::before {
+    counter-increment: option-counter;
+    content: counter(option-counter, upper-latin) ")";
+    position: absolute;
+    left: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.quiz-option:hover {
+    background-color: #f7fafc;
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 35, 126, 0.15);
+}
+
+/* Doğru-Yanlış Renkleri (JS ile class eklersen çalışır) */
+.quiz-option.correct {
+    background-color: #c6f6d5 !important;
+    border-color: #48bb78 !important;
+    color: #22543d !important;
+}
+
+.quiz-option.wrong {
+    background-color: #fed7d7 !important;
+    border-color: #f56565 !important;
+    color: #742a2a !important;
+}/* Ekranda hiçbir şey değişmezse bu bloğu en sona ekle */
+#quiz-modal.modal {
+    display: none !important; /* Başlangıçta gizli */
+    align-items: center !important;
+    justify-content: center !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 10000 !important;
+}
+
+/* Modal açıldığında (JS ile style.display = 'flex' yapıldığında) */
+#quiz-modal[style*="display: flex"] {
+    display: flex !important;
+}
+
+.modal-content {
+    margin: auto !important; /* Her yönden ortalar */
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
+}/* Tarih Etiketi Düzenlemesi */
+.timeline-date {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(26, 35, 126, 0.2);
+}
+
+/* Başlık ve Açıklama Arasındaki Mesafe */
+.timeline-title {
+    font-size: 1.2rem;
+    margin: 8px 0;
+    color: var(--primary);
+}
+
+/* Genişletilmiş Açıklama Metni Alanı */
+.timeline-description {
+    font-size: 0.95rem;
+    line-height: 1.6; /* Satır aralığını açarak okunabilirliği artırır */
+    color: var(--text-dark);
+    max-height: 150px; /* Çok uzun metinlerde kutunun aşırı büyümesini engeller */
+    overflow-y: auto; /* Eğer metin çok uzunsa kutu içinde kaydırma çubuğu çıkar */
+    padding-right: 5px;
+    text-align: justify; /* Metni iki yana yaslar */
+}
+
+/* Kaydırma çubuğunu (scrollbar) daha zarif hale getirelim */
+.timeline-description::-webkit-scrollbar {
+    width: 4px;
+}
+
+.timeline-description::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+/* Timeline öğesine sol taraftan bir vurgu çizgisi */
+.timeline-item {
+    border-left: 4px solid var(--primary-light);
+    transition: all 0.3s ease;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+.timeline-item:hover {
+    border-left-color: var(--accent); /* Üzerine gelince sarı vurgu yapar */
+    background-color: #f0f2f5;
+}#autoplay-button {
+    position: fixed;
+    bottom: 90px; /* Quiz butonunun üzerinde dursun */
+    right: 20px;
+    background-color: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+#autoplay-button:hover {
+    transform: scale(1.05);
+}
+
+.play-icon {
+    font-size: 1.2rem;
+}
